@@ -10,8 +10,9 @@ pipeline {
         }
         stage ('build step') {
             steps{
-                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE')
+                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE'){
                 sh 'docker build -t python:$BUILD_NUMBER'
+                }
             }
         }
     }
