@@ -8,7 +8,7 @@ pipeline {
                 checkout scm
             }
         }
-        stage ('build') {
+        stage ('build step') {
             steps{
                 sh 'docker build -t python:$BUILD_NUMBER'
             }
